@@ -34,7 +34,7 @@ Worky (after workaround)?
 ## V1.0
 
 - VREF2 of U6 is incorrectly connected to +5V. It should be connected to EN. Workaround: disconnect the trace to VREF2 (pin7), then connect EN (pin8) and VREF2 together.
-- BME280 module A5 is a 5V one. I changed it for a 3.3V one. Workaround: disconnect VCC from 5V and connect it to 3V.
+- BME280 module A5 is a 5V one. I changed it for a 3.3V one. Workaround: disconnect VCC from 5V and connect it to 3.3V.
 - The ESP32 output is too low for the VIH (minimum high-level input voltage) of U8, a 74AHC125D on 5V. Workaround: change U8 from 74AHC125D to 74AHCT125D.
 - The INTA output voltage of the MCP23017 exceeds the input voltage of the ESP32. Workaround: add a 4K7/10K resistor divider.
 - When you power the ESP32 by USB, the entire board gets power, including the LED strip. The LED strip can pull more than USB can provide. Workaround: move D1 from parallel to ground and 5V to in series with 5V.
