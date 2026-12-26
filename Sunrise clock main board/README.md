@@ -29,16 +29,16 @@ Worky (after workaround)?
 
 ## V1.1
 
-- Not build yet.
+- Not built yet.
 
 ## V1.0
 
-- VREF2 of U6 is incorrectly connected to +5V. It should be connected to EN. Workaround by disconnecting trace to VREF2 (pin7) and then connect EN (pin8) and VREF2 together.
-- BME280 module A5 is a 5V one. Changed it for a 3.3V one. Workaround by disconnecting VCC from 5V and connect it to 3V.
-- VIH of U8 74AHC125D on 5V too low for ESP32 output. Workaround by changing U8 from 74AHC125D to 74AHCT125D.
-- INTA output voltage of MCP23017 exceeding input voltage of ESP32. Workaround by adding a 4K7/10K resistor divider.
-- When powering the ESP32 by USB, the entire boards gets powered including the LED-strip which can potentially pull more than USB can provide. Workaround by moving D1 from parallel to ground and 5V to in series of 5V.
-- External IO current measuring does not work with loads under 200mA and not great above that. Workaround by fitting a INA219 module between the 5V input of J1 and the rest of the board.
+- VREF2 of U6 is incorrectly connected to +5V. It should be connected to EN. Workaround: disconnect the trace to VREF2 (pin7), then connect EN (pin8) and VREF2 together.
+- BME280 module A5 is a 5V one. I changed it for a 3.3V one. Workaround: disconnect VCC from 5V and connect it to 3V.
+- The ESP32 output is too low for the VIH (minimum high-level input voltage) of U8, a 74AHC125D on 5V. Workaround: change U8 from 74AHC125D to 74AHCT125D.
+- The INTA output voltage of the MCP23017 exceeds the input voltage of the ESP32. Workaround: add a 4K7/10K resistor divider.
+- When you power the ESP32 by USB, the entire board gets power, including the LED strip. The LED strip can pull more than USB can provide. Workaround: move D1 from parallel to ground and 5V to in series with 5V.
+- External IO current measuring does not work with loads under 200mA and does not work great above that. Workaround: fit an INA219 module between the 5V input of J1 and the rest of the board.
 
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
